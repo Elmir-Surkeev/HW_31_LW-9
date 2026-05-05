@@ -17,6 +17,7 @@ public class TaskManager {
 
         while (true) {
             System.out.println("Введите выборку" +
+                    "\n 0 для выхода из приложения" +
                     "\n 1 для отображения всех задач" +
                     "\n 2 для добавления новой задачи" +
                     "\n 3 для изменения задачи" +
@@ -31,22 +32,21 @@ public class TaskManager {
 
                 switch (choice){
                     case 0:
-                        break;
+                       return;
                     case 1:
-                        System.out.println("Вывод всех задач");
                         printAllTasks(tasks);
                         break;
                     case 2:
-                        System.out.println("Добавим новую задачу");
                         addNewTask();
                         break;
                     case 3:
-                        System.out.println("Изменим данные введите название задания");
                         updateTask();
                         break;
                     case 4:
-                        System.out.println("пометим задачу");
                         updateMark();
+                        break;
+                    case 5:
+                        deleteTask();
                         break;
                     default:
                         System.out.println("Введите корректное значение");
@@ -67,6 +67,7 @@ public class TaskManager {
     }
 
     public void printAllTasks(List<Task> tasks){
+        System.out.println("Вывод всех задач");
         tasks.forEach(task -> System.out.println(task.toString()));
     }
 
@@ -160,6 +161,8 @@ public class TaskManager {
 
 
     public void addNewTask(){
+        System.out.println("Добавим новую задачу");
+
         System.out.println("Введите название задачи");
         String nameTask = sc.nextLine();
 
@@ -175,4 +178,30 @@ public class TaskManager {
         printAllTasks(forSortedByPriority);
     }
 
+    public void deleteTask(){
+            while(true){
+                try {
+                    System.out.println("Введите имя задачи");
+                    String nameTask = sc.nextLine();
+
+                    int beforeSize = tasks.size();
+
+                    tasks = tasks.stream()
+                            .filter(t -> !t.getTitle().toLowerCase().contains(nameTask.toLowerCase()))
+                            .collect(Collectors.toList());
+
+                    if (tasks.size() == beforeSize) {
+                        System.out.println("Такой задачи не существует");
+                    } else {
+                        System.out.println("Задача удалена!");
+                    }
+
+                    break;
+
+                }catch (InputMismatchException e){
+                    System.out.println("Корректное значение введите");
+                    sc.nextLine();
+                }
+            }
+        }
 }
