@@ -33,6 +33,13 @@ public class TaskManager {
                         System.out.println("Вывод всех задач");
                         printAllTasks(tasks);
                         break;
+                    case 2:
+                        System.out.println("Добавим новую задачу");
+                        addNewTask();
+                        break;
+                    case 3:
+                        System.out.println("Изменим данные введите название задания");
+
                     default:
                         System.out.println("Введите корректное значение");
 
