@@ -16,7 +16,7 @@ public class Task {
         this.createDataTask = createDataTask;
         this.finishDataTask = finishDataTask;
         this.priority = priority;
-        this.mark = Mark.NEW;
+        this.mark = Mark.DEFAULT;
     }
 
     public Task(String title, String description, LocalDateTime createDataTask, LocalDateTime finishDataTask, Priority priority, Mark mark) {
@@ -67,8 +67,9 @@ public class Task {
     @Override
     public String toString() {
         // Вы можете изменить формат даты, если это необходимо
-        return String.format("Задача: %s | Статус: %s | Приоритет: %s | Создана: %s",
+        return String.format("Задача: %s | Описание %s| Статус: %s | Приоритет: %s | Создана: %s",
                 title,
+                description,
                 mark,
                 priority,
                 createDataTask.toString().replace("T", " ") // Убираем лишнюю T из даты

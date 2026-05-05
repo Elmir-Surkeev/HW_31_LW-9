@@ -25,8 +25,10 @@ public class TaskManager {
 
                     //Влад
                     "\n 6 сортировка ");
-            int choice = sc.nextInt();
             try {
+                int choice = sc.nextInt();
+                sc.nextLine();
+
                 switch (choice){
                     case 0:
                         break;
@@ -40,8 +42,11 @@ public class TaskManager {
                         break;
                     case 3:
                         System.out.println("Изменим данные введите название задания");
-                        //с паттерном состоянием @Арзымат
-
+                        updateTask();
+                        break;
+                    case 4:
+                        System.out.println("");
+                        break;
                     default:
                         System.out.println("Введите корректное значение");
 
@@ -56,18 +61,15 @@ public class TaskManager {
 
 
     public void addTasksForCheck(){
-        for(int i=0; i<10; i++){
-            tasks.add(new Task("default", "def desk", now, now, Priority.LOW, Mark.IN_WORKING ));
-            tasks.add(new Task("default", "def desk", now, now, Priority.LOW ));
-        }
-            tasks.add(new Task("super", "def desk", now, now, Priority.LOW ));
+        tasks.add(new Task("default", "def desk", now, now, Priority.LOW, Mark.IN_WORKING ));
+        tasks.add(new Task("super", "def desk", now, now, Priority.LOW ));
     }
 
     public void printAllTasks(List<Task> tasks){
         tasks.forEach(task -> System.out.println(task.toString()));
     }
 
-    public void searchTask(){
+    public void updateTask(){
         while(true){
             try {
                 System.out.println("Введите имя задачи");
@@ -80,6 +82,7 @@ public class TaskManager {
                             System.out.println("Введите новое описание:");
                             String newDesc = sc.nextLine();
                             t.setDescription(newDesc);
+                            System.out.println("Успешно изменено на " + t.getDescription());
                         })
                         .count() > 0;
 
