@@ -40,6 +40,7 @@ public class TaskManager {
                         addNewTask();
                         break;
                     case 3:
+                        //добавление времени на конец задачи
                         updateTask();
                         break;
                     case 4:
@@ -62,7 +63,7 @@ public class TaskManager {
 
 
     public void addTasksForCheck(){
-        tasks.add(new Task("default", "def desk", now, now, Priority.LOW, Mark.IN_WORKING ));
+        tasks.add(new Task("default", "def desk", now, now, Priority.LOW, Mark.IN_PROGRESS));
         tasks.add(new Task("super", "def desk", now, now, Priority.LOW ));
     }
 
@@ -126,10 +127,10 @@ public class TaskManager {
                                             t.setMark(Mark.NEW);
                                             break;
                                         case 2:
-                                            t.setMark(Mark.IN_WORKING);
+                                            t.setMark(Mark.IN_PROGRESS);
                                             break;
                                         case 3:
-                                            t.setMark(Mark.FINISHED);
+                                            t.setMark(Mark.DONE);
                                             break;
                                         default:
                                             System.out.println("Есть только выведенные метки");
