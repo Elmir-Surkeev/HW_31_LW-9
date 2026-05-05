@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class TaskManager {
     private LocalDateTime now = LocalDateTime.now();
@@ -39,6 +40,7 @@ public class TaskManager {
                         break;
                     case 3:
                         System.out.println("Изменим данные введите название задания");
+                        //с паттерном состоянием @Арзымат
 
                     default:
                         System.out.println("Введите корректное значение");
@@ -58,14 +60,42 @@ public class TaskManager {
             tasks.add(new Task("default", "def desk", now, now, Priority.LOW, Mark.IN_WORKING ));
             tasks.add(new Task("default", "def desk", now, now, Priority.LOW ));
         }
+            tasks.add(new Task("super", "def desk", now, now, Priority.LOW ));
     }
 
     public void printAllTasks(List<Task> tasks){
         tasks.forEach(task -> System.out.println(task.toString()));
     }
 
+    public void searchTask(){
+        while(true){
+            try {
+                System.out.println("Введите имя задачи");
+                String nameTask = sc.nextLine();
+
+                boolean found = tasks.stream()
+                        .filter(t -> t.getTitle().toLowerCase().contains(nameTask.toLowerCase()))
+                        .peek(t -> {
+                            System.out.println("Найдена: " + t.getTitle());
+                            System.out.println("Введите новое описание:");
+                            String newDesc = sc.nextLine();
+                            t.setDescription(newDesc);
+                        })
+                        .count() > 0;
+
+                if (!found){
+                    System.out.println("Такой задачи не существует");
+                }
+                break;
+
+            }catch (InputMismatchException e){
+                System.out.println("Корректное значение введите");
+                sc.nextLine();
+            }
+        }
+    }
+
     public void addNewTask(){
-        Task newTask;
         System.out.println("Введите название задачи");
         String nameTask = sc.nextLine();
 
