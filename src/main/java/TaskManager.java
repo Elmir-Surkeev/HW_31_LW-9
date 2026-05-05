@@ -45,7 +45,8 @@ public class TaskManager {
                         updateTask();
                         break;
                     case 4:
-                        System.out.println("");
+                        System.out.println("пометим задачу");
+                        updateMark();
                         break;
                     default:
                         System.out.println("Введите корректное значение");
@@ -97,6 +98,66 @@ public class TaskManager {
             }
         }
     }
+
+    public void updateMark(){
+        while(true){
+            try {
+                System.out.println("Введите имя задачи");
+                String nameTask = sc.nextLine();
+
+                boolean found = tasks.stream()
+                        .filter(t -> t.getTitle().toLowerCase().contains(nameTask.toLowerCase()))
+                        .peek(t -> {
+                            System.out.println("Найдена: " + t.getTitle());
+                            System.out.println("Введите метку");
+                            System.out.println("1 для метки NEW" +
+                                    "\n 2 для метки IN_WORKING" +
+                                    "\n 3 для метки FINISHED");
+                            while(true){
+                                try {
+                                    int choiceMark = sc.nextInt();
+                                    sc.nextLine();
+                                    switch (choiceMark){
+                                        case 0:
+                                            System.out.println("Вы вышли");
+                                            break;
+                                        case 1:
+                                            t.setMark(Mark.NEW);
+                                            break;
+                                        case 2:
+                                            t.setMark(Mark.IN_WORKING);
+                                            break;
+                                        case 3:
+                                            t.setMark(Mark.FINISHED);
+                                            break;
+                                        default:
+                                            System.out.println("Есть только выведенные метки");
+                                            continue;
+                                    }
+                                    break;
+
+                                }catch (InputMismatchException e){
+                                    System.out.println("Введите корректно");
+                                    sc.nextLine();
+                                }
+                            }
+
+                            System.out.println("Успешно изменено на " + t.getMark());
+                        })
+                        .count() > 0;
+
+                if (!found){
+                    System.out.println("Такой задачи не существует");
+                }
+                break;
+
+            }catch (InputMismatchException e){
+                System.out.println("Корректное значение введите");
+                sc.nextLine();
+            }
+        }
+    }
+
 
     public void addNewTask(){
         System.out.println("Введите название задачи");
