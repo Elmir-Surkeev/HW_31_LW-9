@@ -1,3 +1,11 @@
+# Игнорирование настроек IntelliJ IDEA
+.idea/
+*.iml
+
+# Игнорирование служебных файлов ОС
+.DS_Store
+Thumbs.db
+
 # Compiled class file
 *.class
 
