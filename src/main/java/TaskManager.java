@@ -6,14 +6,10 @@ import java.util.Scanner;
 import java.util.stream.Collectors;
 
 public class TaskManager {
-    private LocalDateTime now = LocalDateTime.now();
-    private List<Task> tasks = new ArrayList<>();
+    private List<Task> tasks = JsonStorage.load();
     private final Scanner sc = new Scanner(System.in);
 
     public void startApp() {
-
-        //тип уже импортировали json ку
-        addTasksForCheck();
 
         while (true) {
             System.out.println("Введите выборку" +
@@ -61,14 +57,13 @@ public class TaskManager {
         }
     }
 
-
-    public void addTasksForCheck(){
-        tasks.add(new Task("default", "def desk", now, now, Priority.LOW, Mark.IN_PROGRESS));
-        tasks.add(new Task("super", "def desk", now, now, Priority.LOW ));
+    private void saveTasks(){
+        JsonStorage.save(tasks);
     }
 
     public void printAllTasks(List<Task> tasks){
         System.out.println("Вывод всех задач");
+        System.out.println();
         tasks.forEach(task -> System.out.println(task.toString()));
     }
 
@@ -84,7 +79,8 @@ public class TaskManager {
                             System.out.println("Найдена: " + t.getTitle());
                             System.out.println("Введите новое описание:");
                             String newDesc = sc.nextLine();
-                            t.setDescription(newDesc);
+                            t.updateDescriptionByState(newDesc);
+                            saveTasks();
                             System.out.println("Успешно изменено на " + t.getDescription());
                         })
                         .count() > 0;
@@ -113,8 +109,8 @@ public class TaskManager {
                             System.out.println("Найдена: " + t.getTitle());
                             System.out.println("Введите метку");
                             System.out.println("1 для метки NEW" +
-                                    "\n 2 для метки IN_WORKING" +
-                                    "\n 3 для метки FINISHED");
+                                    "\n 2 для метки IN_PROGRESS" +
+                                    "\n 3 для метки DONE");
                             while(true){
                                 try {
                                     int choiceMark = sc.nextInt();
@@ -124,13 +120,16 @@ public class TaskManager {
                                             System.out.println("Вы вышли");
                                             break;
                                         case 1:
-                                            t.setMark(Mark.NEW);
+                                            t.changeStatus(Mark.NEW);
+                                            saveTasks();
                                             break;
                                         case 2:
-                                            t.setMark(Mark.IN_PROGRESS);
+                                            t.changeStatus(Mark.IN_PROGRESS);
+                                            saveTasks();
                                             break;
                                         case 3:
-                                            t.setMark(Mark.DONE);
+                                            t.changeStatus(Mark.DONE);
+                                            saveTasks();
                                             break;
                                         default:
                                             System.out.println("Есть только выведенные метки");
@@ -144,7 +143,7 @@ public class TaskManager {
                                 }
                             }
 
-                            System.out.println("Успешно изменено на " + t.getMark());
+                            System.out.println("Успешно изменено на " + t.getState().getStateName());
                         })
                         .count() > 0;
 
@@ -171,38 +170,55 @@ public class TaskManager {
         String deskTask = sc.nextLine();
 
         System.out.println("Введите приоритет задачи HIGH, LOW, MEDIUM");
-        Priority priority = Priority.valueOf(sc.nextLine());
+        Priority priority;
+
+        while (true) {
+            try {
+                System.out.println("Введите приоритет HIGH, MEDIUM, LOW");
+
+                priority = Priority.valueOf(sc.nextLine().toUpperCase());
+
+                break;
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Неверный приоритет");
+            }
+        }
+
+        LocalDateTime now = LocalDateTime.now();
 
         tasks.add(new Task(nameTask, deskTask, now, now, priority, Mark.NEW));
+        saveTasks();
+
         List<Task> forSortedByPriority = new ArrayList<>();
         //forSortedByPriority.метод сортировки у Влада взять
         printAllTasks(forSortedByPriority);
     }
 
     public void deleteTask(){
-            while(true){
-                try {
-                    System.out.println("Введите имя задачи");
-                    String nameTask = sc.nextLine();
 
-                    int beforeSize = tasks.size();
+        System.out.println("Введите имя задачи");
+        String nameTask = sc.nextLine();
 
-                    tasks = tasks.stream()
-                            .filter(t -> !t.getTitle().toLowerCase().contains(nameTask.toLowerCase()))
-                            .collect(Collectors.toList());
+        Task foundTask = tasks.stream()
+                .filter(t -> t.getTitle().equalsIgnoreCase(nameTask))
+                .findFirst()
+                .orElse(null);
 
-                    if (tasks.size() == beforeSize) {
-                        System.out.println("Такой задачи не существует");
-                    } else {
-                        System.out.println("Задача удалена!");
-                    }
-
-                    break;
-
-                }catch (InputMismatchException e){
-                    System.out.println("Корректное значение введите");
-                    sc.nextLine();
-                }
-            }
+        if (foundTask == null) {
+            System.out.println("Такой задачи не существует");
+            return;
         }
+
+        if (!foundTask.canDelete()){
+            System.out.println("Нельзя удалить задачу в этом состоянии");
+            return;
+        }
+
+        tasks.remove(foundTask);
+
+        saveTasks();
+
+        System.out.println("Задача удалена");
+    }
 }

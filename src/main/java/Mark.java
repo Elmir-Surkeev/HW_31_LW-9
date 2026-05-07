@@ -1,3 +1,3 @@
 public enum Mark {
-    NEW, IN_PROGRESS, DONE, DEFAULT
+    NEW, IN_PROGRESS, DONE
 }

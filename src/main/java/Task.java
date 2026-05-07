@@ -7,17 +7,7 @@ public class Task {
     private final LocalDateTime finishDataTask;
     private Priority priority;
     private Mark mark;
-
-
-    //Перегрузка конструкторов ps удалить нижний когда подключим tasks.json file
-    public Task(String title, String description, LocalDateTime createDataTask, LocalDateTime finishDataTask, Priority priority) {
-        this.title = title;
-        this.description = description;
-        this.createDataTask = createDataTask;
-        this.finishDataTask = finishDataTask;
-        this.priority = priority;
-        this.mark = Mark.DEFAULT;
-    }
+    private transient TaskState state;
 
     public Task(String title, String description, LocalDateTime createDataTask, LocalDateTime finishDataTask, Priority priority, Mark mark) {
         this.title = title;
@@ -26,18 +16,12 @@ public class Task {
         this.finishDataTask = finishDataTask;
         this.priority = priority;
         this.mark = mark;
+
+        initState();
     }
 
     public void setPriority(Priority priority) {
         this.priority = priority;
-    }
-
-    public void setMark(Mark mark) {
-        this.mark = mark;
-    }
-
-    public Mark getMark() {
-        return mark;
     }
 
     public void setDescription(String description) {
@@ -70,9 +54,49 @@ public class Task {
         return String.format("Задача: %s | Описание %s| Статус: %s | Приоритет: %s | Создана: %s",
                 title,
                 description,
-                mark,
+                state.getStateName(),
                 priority,
                 createDataTask.toString().replace("T", " ") // Убираем лишнюю T из даты
         );
+    }
+
+    public void setState(TaskState state) {
+        this.state = state;
+
+        if (state instanceof NewState) {
+            this.mark = Mark.NEW;
+        } else if (state instanceof InProgressState) {
+            this.mark = Mark.IN_PROGRESS;
+        } else if (state instanceof DoneState) {
+            this.mark = Mark.DONE;
+        }
+    }
+
+    public TaskState getState(){
+        return state;
+    }
+
+    private void initState(){
+        switch (mark) {
+            case NEW -> this.state = new NewState();
+            case IN_PROGRESS -> this.state = new InProgressState();
+            case DONE -> this.state = new DoneState();
+        }
+    }
+
+    public void restoreState() {
+        initState();
+    }
+
+    public void updateDescriptionByState(String description){
+        state.updateDescription(this, description);
+    }
+
+    public void changeStatus(Mark mark){
+        state.changeStatus(this, mark);
+    }
+
+    public boolean canDelete(){
+        return state.canDelete();
     }
 }
