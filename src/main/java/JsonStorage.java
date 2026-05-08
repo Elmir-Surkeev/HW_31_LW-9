@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class JsonStorage {
-    private static final String FILE_NAME = "tasks.txt";
+    private static final String FILE_NAME = "src/main/data/tasks.json";
 
     private static final Gson gson = new GsonBuilder()
             .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
