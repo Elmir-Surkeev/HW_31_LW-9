@@ -56,7 +56,7 @@ public class Task {
                 description,
                 state.getStateName(),
                 priority,
-                createDataTask.toString().replace("T", " ") // Убираем лишнюю T из даты
+                createDataTask.toString().replace("T", " ")
         );
     }
 
