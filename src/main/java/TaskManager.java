@@ -65,21 +65,27 @@ public class TaskManager {
     }
 
     public void printAllTasks(List<Task> tasks) {
-        System.out.println("Вывод всех задач");
-        System.out.println();
-
         if (tasks.isEmpty()) {
             System.out.println("Список задач пуст");
             return;
         }
 
+        String format = "| %-30s | %-55s | %-35s | %-23s | %-58s | %-58s |";
+        String line = "-".repeat(183);
+
+        System.out.printf(format + "%n", "Задача", "Описание", "Статус", "Приоритет", "Создана", "Дедлайн");
+        System.out.println(line);
+
         tasks.forEach(task -> {
-            if (task.getFinishDataTask().isBefore(LocalDateTime.now()) && task.getMark() != Mark.DONE) {
-                System.out.println(task + " *");
+            if (task.getFinishDataTask().isBefore(LocalDateTime.now())
+                    && task.getMark() != Mark.DONE) {
+                System.out.println(task + " ⚠️ ПРОСРОЧЕНА");
             } else {
                 System.out.println(task);
             }
         });
+
+        System.out.println(line);
     }
 
     public void updateTask() {
@@ -125,13 +131,16 @@ public class TaskManager {
                             System.out.println("Введите метку");
                             System.out.println("1 для метки NEW" +
                                     "\n 2 для метки IN_PROGRESS" +
-                                    "\n 3 для метки DONE");
-                            while (true) {
+                                    "\n 3 для метки DONE" +
+                                    "\n 0 для выхода из программы");
+                            boolean exit = false;
+                            while (!exit) {
                                 try {
                                     int choiceMark = sc.nextInt();
                                     sc.nextLine();
                                     switch (choiceMark) {
                                         case 0:
+                                            exit = true;
                                             System.out.println("Вы вышли");
                                             break;
                                         case 1:
@@ -184,9 +193,9 @@ public class TaskManager {
         System.out.println("Введите описание задачи");
         String deskTask = sc.nextLine();
 
-        Priority priority = null;
+        Priority priority;
 
-        while (priority == null) {
+        while (true) {
             System.out.println("Введите приоритет HIGH, MEDIUM, LOW");
             try {
 

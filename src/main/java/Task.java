@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Task {
     private final String title;
@@ -50,13 +51,15 @@ public class Task {
 
     @Override
     public String toString() {
-        // Вы можете изменить формат даты, если это необходимо
-        return String.format("Задача: %s | Описание %s| Статус: %s | Приоритет: %s | Создана: %s",
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+        return String.format("| %-22s | %-55s | %-15s | %-10s | %-22s | %-22s |",
                 title,
                 description,
                 state.getStateName(),
                 priority,
-                createDataTask.toString().replace("T", " ")
+                createDataTask.format(formatter),
+                finishDataTask.format(formatter)
         );
     }
 
