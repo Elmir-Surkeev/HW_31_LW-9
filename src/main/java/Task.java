@@ -72,11 +72,11 @@ public class Task {
         }
     }
 
-    public TaskState getState(){
+    public TaskState getState() {
         return state;
     }
 
-    private void initState(){
+    private void initState() {
         switch (mark) {
             case NEW -> this.state = new NewState();
             case IN_PROGRESS -> this.state = new InProgressState();
@@ -88,15 +88,19 @@ public class Task {
         initState();
     }
 
-    public void updateDescriptionByState(String description){
+    public void updateDescriptionByState(String description) {
         state.updateDescription(this, description);
     }
 
-    public void changeStatus(Mark mark){
+    public void changeStatus(Mark mark) {
         state.changeStatus(this, mark);
     }
 
-    public boolean canDelete(){
+    public boolean canDelete() {
         return state.canDelete();
+    }
+
+    public Mark getMark() {
+        return mark;
     }
 }

@@ -1,5 +1,8 @@
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
@@ -19,16 +22,14 @@ public class TaskManager {
                     "\n 3 для изменения задачи" +
                     "\n 4 для пометки задачи" +
                     "\n 5 удаления задачи" +
-
-                    //Влад
                     "\n 6 сортировка ");
             try {
                 int choice = sc.nextInt();
                 sc.nextLine();
 
-                switch (choice){
+                switch (choice) {
                     case 0:
-                       return;
+                        return;
                     case 1:
                         printAllTasks(tasks);
                         break;
@@ -45,11 +46,14 @@ public class TaskManager {
                     case 5:
                         deleteTask();
                         break;
+                    case 6:
+                        sortTasks();
+                        break;
                     default:
                         System.out.println("Введите корректное значение");
 
                 }
-            }catch (InputMismatchException e){
+            } catch (InputMismatchException e) {
                 System.out.println("Введите корректное значение");
                 sc.nextLine();
             }
@@ -57,18 +61,30 @@ public class TaskManager {
         }
     }
 
-    private void saveTasks(){
+    private void saveTasks() {
         JsonStorage.save(tasks);
     }
 
-    public void printAllTasks(List<Task> tasks){
+    public void printAllTasks(List<Task> tasks) {
         System.out.println("Вывод всех задач");
         System.out.println();
-        tasks.forEach(task -> System.out.println(task.toString()));
+
+        if (tasks.isEmpty()) {
+            System.out.println("Список задач пуст");
+            return;
+        }
+
+        tasks.forEach(task -> {
+            if (task.getFinishDataTask().isBefore(LocalDateTime.now()) && task.getMark() != Mark.DONE) {
+                System.out.println(task + " *");
+            } else {
+                System.out.println(task);
+            }
+        });
     }
 
-    public void updateTask(){
-        while(true){
+    public void updateTask() {
+        while (true) {
             try {
                 System.out.println("Введите имя задачи");
                 String nameTask = sc.nextLine();
@@ -85,20 +101,20 @@ public class TaskManager {
                         })
                         .count() > 0;
 
-                if (!found){
+                if (!found) {
                     System.out.println("Такой задачи не существует");
                 }
                 break;
 
-            }catch (InputMismatchException e){
+            } catch (InputMismatchException e) {
                 System.out.println("Корректное значение введите");
                 sc.nextLine();
             }
         }
     }
 
-    public void updateMark(){
-        while(true){
+    public void updateMark() {
+        while (true) {
             try {
                 System.out.println("Введите имя задачи");
                 String nameTask = sc.nextLine();
@@ -111,11 +127,11 @@ public class TaskManager {
                             System.out.println("1 для метки NEW" +
                                     "\n 2 для метки IN_PROGRESS" +
                                     "\n 3 для метки DONE");
-                            while(true){
+                            while (true) {
                                 try {
                                     int choiceMark = sc.nextInt();
                                     sc.nextLine();
-                                    switch (choiceMark){
+                                    switch (choiceMark) {
                                         case 0:
                                             System.out.println("Вы вышли");
                                             break;
@@ -137,7 +153,7 @@ public class TaskManager {
                                     }
                                     break;
 
-                                }catch (InputMismatchException e){
+                                } catch (InputMismatchException e) {
                                     System.out.println("Введите корректно");
                                     sc.nextLine();
                                 }
@@ -147,12 +163,12 @@ public class TaskManager {
                         })
                         .count() > 0;
 
-                if (!found){
+                if (!found) {
                     System.out.println("Такой задачи не существует");
                 }
                 break;
 
-            }catch (InputMismatchException e){
+            } catch (InputMismatchException e) {
                 System.out.println("Корректное значение введите");
                 sc.nextLine();
             }
@@ -160,7 +176,7 @@ public class TaskManager {
     }
 
 
-    public void addNewTask(){
+    public void addNewTask() {
         System.out.println("Добавим новую задачу");
 
         System.out.println("Введите название задачи");
@@ -185,18 +201,30 @@ public class TaskManager {
             }
         }
 
+        LocalDateTime finishDate;
+
+        while (true) {
+            try {
+                System.out.println("Введите дату завершения в формате dd.MM.yyyy:");
+                String date = sc.nextLine();
+
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+                finishDate = java.time.LocalDate.parse(date, formatter).atStartOfDay();
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("Неверный формат даты");
+            }
+        }
+
         LocalDateTime now = LocalDateTime.now();
+        tasks.add(new Task(nameTask, deskTask, now, finishDate, priority, Mark.NEW));
 
-        tasks.add(new Task(nameTask, deskTask, now, now, priority, Mark.NEW));
         saveTasks();
+        printAllTasks(sortByPriority(tasks));
 
-        List<Task> forSortedByPriority = new ArrayList<>();
-        //forSortedByPriority.метод сортировки у Влада взять
-        printAllTasks(forSortedByPriority);
     }
 
     public void deleteTask(){
-
         System.out.println("Введите имя задачи");
         String nameTask = sc.nextLine();
 
@@ -220,5 +248,57 @@ public class TaskManager {
         saveTasks();
 
         System.out.println("Задача удалена");
+    }
+
+    public void sortTasks() {
+
+        System.out.println("""
+
+                Выберите сортировку:
+                1 по приоритету
+                2 по дате создания
+                3 по описанию
+                """);
+
+        try {
+            int choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    printAllTasks(sortByPriority(tasks));
+                    break;
+                case 2:
+                    printAllTasks(sortByCreateDate(tasks));
+                    break;
+                case 3:
+                    printAllTasks(sortByDescription(tasks));
+                    break;
+                default:
+                    System.out.println("Нет такой сортировки");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Введите корректное значение");
+            sc.nextLine();
+        }
+    }
+
+    private List<Task> sortByPriority(List<Task> tasks) {
+        return tasks.stream()
+                .sorted(Comparator.comparing(Task::getPriority))
+                .toList();
+
+    }
+
+    private List<Task> sortByCreateDate(List<Task> tasks) {
+        return tasks.stream()
+                .sorted(Comparator.comparing(Task::getCreateDataTask))
+                .toList();
+
+    }
+
+    private List<Task> sortByDescription(List<Task> tasks) {
+        return tasks.stream()
+                .sorted(Comparator.comparing(Task::getDescription))
+                .toList();
     }
 }
