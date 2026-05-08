@@ -37,7 +37,6 @@ public class TaskManager {
                         addNewTask();
                         break;
                     case 3:
-                        //добавление времени на конец задачи
                         updateTask();
                         break;
                     case 4:
@@ -185,14 +184,13 @@ public class TaskManager {
         System.out.println("Введите описание задачи");
         String deskTask = sc.nextLine();
 
-        System.out.println("Введите приоритет задачи HIGH, LOW, MEDIUM");
-        Priority priority;
+        Priority priority = null;
 
-        while (true) {
+        while (priority == null) {
+            System.out.println("Введите приоритет HIGH, MEDIUM, LOW");
             try {
-                System.out.println("Введите приоритет HIGH, MEDIUM, LOW");
 
-                priority = Priority.valueOf(sc.nextLine().toUpperCase());
+                priority = Priority.valueOf(sc.nextLine().trim().toUpperCase());
 
                 break;
 
@@ -205,11 +203,17 @@ public class TaskManager {
 
         while (true) {
             try {
+
                 System.out.println("Введите дату завершения в формате dd.MM.yyyy:");
                 String date = sc.nextLine();
 
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
                 finishDate = java.time.LocalDate.parse(date, formatter).atStartOfDay();
+
+                if (finishDate.isBefore(LocalDateTime.now())) {
+                    System.out.println("Дата не может быть в прошлом");
+                    continue;
+                }
                 break;
             } catch (DateTimeParseException e) {
                 System.out.println("Неверный формат даты");
@@ -239,7 +243,7 @@ public class TaskManager {
         }
 
         if (!foundTask.canDelete()){
-            System.out.println("Нельзя удалить задачу в этом состоянии");
+            System.out.println("Нельзя удалить задачу в состоянии " + foundTask.getState().getStateName());
             return;
         }
 
