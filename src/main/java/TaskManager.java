@@ -237,30 +237,31 @@ public class TaskManager {
 
     }
 
-    public void deleteTask(){
-        System.out.println("Введите имя задачи");
-        String nameTask = sc.nextLine();
+    public void deleteTask() {
+        while (true) {
+            System.out.println("Введите имя задачи");
+            String nameTask = sc.nextLine();
 
-        Task foundTask = tasks.stream()
-                .filter(t -> t.getTitle().equalsIgnoreCase(nameTask))
-                .findFirst()
-                .orElse(null);
+            Task foundTask = tasks.stream()
+                    .filter(t -> t.getTitle().equalsIgnoreCase(nameTask))
+                    .findFirst()
+                    .orElse(null);
 
-        if (foundTask == null) {
-            System.out.println("Такой задачи не существует");
-            return;
+            if (foundTask == null) {
+                System.out.println("Такой задачи не существует, попробуйте снова");
+                continue;
+            }
+
+            if (!foundTask.canDelete()) {
+                System.out.println("Нельзя удалить задачу в состоянии " + foundTask.getState().getStateName());
+                return;
+            }
+
+            tasks.remove(foundTask);
+            saveTasks();
+            System.out.println("Задача удалена");
+            break;
         }
-
-        if (!foundTask.canDelete()){
-            System.out.println("Нельзя удалить задачу в состоянии " + foundTask.getState().getStateName());
-            return;
-        }
-
-        tasks.remove(foundTask);
-
-        saveTasks();
-
-        System.out.println("Задача удалена");
     }
 
     public void sortTasks() {
