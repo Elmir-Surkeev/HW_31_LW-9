@@ -9,16 +9,30 @@ public class Task {
     private Priority priority;
     private Mark mark;
     private transient TaskState state;
+    private Status status;
 
-    public Task(String title, String description, LocalDateTime createDataTask, LocalDateTime finishDataTask, Priority priority, Mark mark) {
+    public Task(String title, String description, LocalDateTime createDataTask, LocalDateTime finishDataTask, Priority priority, Mark mark, Status status) {
         this.title = title;
         this.description = description;
         this.createDataTask = createDataTask;
         this.finishDataTask = finishDataTask;
         this.priority = priority;
         this.mark = mark;
+        this.status = status;
 
         initState();
+    }
+
+    public void setMark(Mark mark) {
+        this.mark = mark;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
     }
 
     public void setPriority(Priority priority) {
@@ -78,6 +92,7 @@ public class Task {
     public TaskState getState() {
         return state;
     }
+
 
     private void initState() {
         switch (mark) {

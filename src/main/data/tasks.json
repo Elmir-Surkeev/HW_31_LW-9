@@ -1,42 +1,83 @@
 [
   {
-    "title": "ElmirDev",
-    "description": "Задачи по уровню 12",
-    "createDataTask": "2026-05-09T00:52:05.799251300",
-    "finishDataTask": "2022-02-11T00:00",
-    "priority": "HIGH",
-    "mark": "IN_PROGRESS"
-  },
-  {
-    "title": "VladislavDev",
-    "description": "Использование коллекций:",
-    "createDataTask": "2026-05-09T00:52:41.125424700",
-    "finishDataTask": "2022-04-11T00:00",
-    "priority": "MEDIUM",
-    "mark": "NEW"
-  },
-  {
-    "title": "Arzymat Work",
-    "description": "выдача работа для персонала",
-    "createDataTask": "2026-05-09T01:25:03.232435",
+    "title": "Элмир",
+    "description": "добавить бонусные задачи",
+    "createDataTask": "2026-05-11T00:45:19.782425200",
     "finishDataTask": "2026-05-12T00:00",
+    "priority": "MEDIUM",
+    "mark": "NEW",
+    "status": "UNFINISHED"
+  },
+  {
+    "title": "Арзымат",
+    "description": "написать unit тесты для модуля авторизации",
+    "createDataTask": "2026-05-10T09:00",
+    "finishDataTask": "2025-05-15T00:00",
+    "priority": "HIGH",
+    "mark": "IN_PROGRESS",
+    "status": "UNFINISHED"
+  },
+  {
+    "title": "Арзымата2",
+    "description": "сделать рефакторинг класса TaskManager",
+    "createDataTask": "2026-05-09T14:30",
+    "finishDataTask": "2026-05-13T00:00",
+    "priority": "MEDIUM",
+    "mark": "NEW",
+    "status": "UNFINISHED"
+  },
+  {
+    "title": "Арзымата3",
+    "description": "подготовить документацию по API",
+    "createDataTask": "2026-05-08T11:00",
+    "finishDataTask": "2026-05-11T00:00",
     "priority": "LOW",
-    "mark": "NEW"
+    "mark": "DONE",
+    "status": "FINISH"
   },
   {
-    "title": "Akbar Dev",
-    "description": "Выдача денег",
-    "createDataTask": "2026-05-09T01:28:23.085214900",
-    "finishDataTask": "2023-06-12T00:00",
+    "title": "Арзымата4",
+    "description": "исправить баг с сортировкой по дате",
+    "createDataTask": "2026-05-07T08:15",
+    "finishDataTask": "2026-05-14T00:00",
     "priority": "HIGH",
-    "mark": "NEW"
+    "mark": "IN_PROGRESS",
+    "status": "UNFINISHED"
   },
   {
-    "title": "SuperDev",
-    "description": "super update",
-    "createDataTask": "2026-05-09T01:45:37.078266900",
-    "finishDataTask": "2028-04-12T00:00",
+    "title": "Влада1",
+    "description": "настроить CI/CD pipeline для проекта",
+    "createDataTask": "2026-05-11T10:00",
+    "finishDataTask": "2026-05-20T00:00",
     "priority": "HIGH",
-    "mark": "NEW"
+    "mark": "NEW",
+    "status": "UNFINISHED"
+  },
+  {
+    "title": "Влада2",
+    "description": "оптимизировать запросы к базе данных",
+    "createDataTask": "2026-05-10T13:45",
+    "finishDataTask": "2026-05-17T00:00",
+    "priority": "MEDIUM",
+    "mark": "IN_PROGRESS",
+    "status": "UNFINISHED"
+  },
+  {
+    "title": "Влада3",
+    "description": "реализовать экспорт задач в CSV формат",
+    "createDataTask": "2026-05-09T09:30",
+    "finishDataTask": "2026-05-16T00:00",
+    "priority": "LOW",
+    "mark": "NEW",
+    "status": "UNFINISHED"
+  },
+  {
+    "title": "Влада4",
+    "description": "добавить авторизацию через Google OAuth",
+    "createDataTask": "2026-05-08T16:00",
+    "finishDataTask": "2026-05-22T00:00",
+    "priority": "HIGH",
+    "mark": "DONE",
+    "status": "FINISH"
   }
 ]

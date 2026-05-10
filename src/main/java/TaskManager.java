@@ -22,7 +22,8 @@ public class TaskManager {
                     "\n 3 для изменения задачи" +
                     "\n 4 для пометки задачи" +
                     "\n 5 удаления задачи" +
-                    "\n 6 сортировка ");
+                    "\n 6 сортировка " +
+                    "\n 7 изменения статуса задачи (завершения или не завершенной)");
             try {
                 int choice = sc.nextInt();
                 sc.nextLine();
@@ -48,6 +49,9 @@ public class TaskManager {
                     case 6:
                         sortTasks();
                         break;
+                    case 7:
+                        toggleTask();
+                        break;
                     default:
                         System.out.println("Введите корректное значение");
 
@@ -58,6 +62,19 @@ public class TaskManager {
             }
 
         }
+    }
+    public void toggleTask() {
+        System.out.println("Введите имя задачи");
+        String nameTask = sc.nextLine();
+
+        tasks.stream()
+                .filter(task -> task.getTitle().equals(nameTask))
+                .findFirst()
+                .ifPresentOrElse(task -> {
+                    task.getStatus().toggle();
+                    saveTasks();
+                    System.out.println("Задача изменила статус " + task.getTitle());
+                }, () -> System.out.println("Задача не найдена"));
     }
 
     private void saveTasks() {
@@ -80,7 +97,18 @@ public class TaskManager {
             if (task.getFinishDataTask().isBefore(LocalDateTime.now())
                     && task.getMark() != Mark.DONE) {
                 System.out.println(task + "Задача просрочена");
-            } else {
+                if (task.getStatus() != Status.FINISH ){
+                    System.out.println(task+ "Задача просрочена" + "✅ Завершена");
+                }
+                if (task.getStatus() != Status.UNFINISHED ){
+                    System.out.println(task+ "Задача просрочена" + "Не завершена");
+                }
+
+            }
+            if (task.getStatus() != Status.FINISH ){
+                System.out.println(task + "✅ Завершена");
+            }
+            else {
                 System.out.println(task);
             }
         });
@@ -230,7 +258,7 @@ public class TaskManager {
         }
 
         LocalDateTime now = LocalDateTime.now();
-        tasks.add(new Task(nameTask, deskTask, now, finishDate, priority, Mark.NEW));
+        tasks.add(new Task(nameTask, deskTask, now, finishDate, priority, Mark.NEW, Status.UNFINISHED));
 
         saveTasks();
         printAllTasks(sortByPriority(tasks));
@@ -308,10 +336,9 @@ public class TaskManager {
         System.out.println("Введите ключевое слово то есть слово в описаний или в заголовке задачи");
         String keyWord =  sc.nextLine().toLowerCase().trim();
 
-        List<Task> tasksByKeyWord = tasks.stream()
+        return tasks.stream()
                 .filter(task -> task.getDescription().toLowerCase().contains(keyWord) || task.getTitle().toLowerCase().contains(keyWord))
                 .collect(Collectors.toList());
-        return tasksByKeyWord;
     }
 
 
@@ -349,6 +376,7 @@ public class TaskManager {
                 .toList();
 
     }
+
 
     private List<Task> sortByCreateDate(List<Task> tasks) {
         return tasks.stream()
