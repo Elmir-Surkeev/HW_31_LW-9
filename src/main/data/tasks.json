@@ -1,7 +1,7 @@
 [
   {
     "title": "ElmirDev",
-    "description": "asdf",
+    "description": "Задачи по уровню 12",
     "createDataTask": "2026-05-09T00:52:05.799251300",
     "finishDataTask": "2022-02-11T00:00",
     "priority": "HIGH",
@@ -17,7 +17,7 @@
   },
   {
     "title": "Arzymat Work",
-    "description": "take chek",
+    "description": "выдача работа для персонала",
     "createDataTask": "2026-05-09T01:25:03.232435",
     "finishDataTask": "2026-05-12T00:00",
     "priority": "LOW",
@@ -25,7 +25,7 @@
   },
   {
     "title": "Akbar Dev",
-    "description": "sleep",
+    "description": "Выдача денег",
     "createDataTask": "2026-05-09T01:28:23.085214900",
     "finishDataTask": "2023-06-12T00:00",
     "priority": "HIGH",

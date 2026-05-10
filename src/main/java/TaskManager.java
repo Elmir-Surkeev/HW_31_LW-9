@@ -70,8 +70,8 @@ public class TaskManager {
             return;
         }
 
-        String format = "| %-30s | %-55s | %-35s | %-23s | %-58s | %-58s |";
-        String line = "-".repeat(183);
+        String format = "| %-30s | %-55s | %-15s | %-10s | %-22s | %-58s |";
+        String line = "-".repeat(190);
 
         System.out.printf(format + "%n", "Задача", "Описание", "Статус", "Приоритет", "Создана", "Дедлайн");
         System.out.println(line);
@@ -79,7 +79,7 @@ public class TaskManager {
         tasks.forEach(task -> {
             if (task.getFinishDataTask().isBefore(LocalDateTime.now())
                     && task.getMark() != Mark.DONE) {
-                System.out.println(task + " ⚠️ ПРОСРОЧЕНА");
+                System.out.println(task + "Задача просрочена");
             } else {
                 System.out.println(task);
             }
@@ -272,6 +272,7 @@ public class TaskManager {
                 1 по приоритету
                 2 по дате создания
                 3 по описанию
+                4 по ключевому слову
                 """);
 
         try {
@@ -287,6 +288,9 @@ public class TaskManager {
                 case 3:
                     printAllTasks(sortByDescription(tasks));
                     break;
+                case 4:
+                        sortByFindKeyWords();
+                        break;
                 default:
                     System.out.println("Нет такой сортировки");
             }
@@ -294,6 +298,16 @@ public class TaskManager {
             System.out.println("Введите корректное значение");
             sc.nextLine();
         }
+    }
+    public void sortByFindKeyWords() {
+        System.out.println("Введите ключевое слово то есть слово в описаний");
+        String keyWord =  sc.nextLine().toLowerCase().trim();
+
+        List<Task> tasksByKeyWord = tasks.stream()
+                .filter(task -> task.getDescription().toLowerCase().contains(keyWord))
+                .collect(Collectors.toList());
+
+        printAllTasks(sortByDescription(tasksByKeyWord));
     }
 
     private List<Task> sortByPriority(List<Task> tasks) {

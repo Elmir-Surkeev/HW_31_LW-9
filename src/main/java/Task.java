@@ -53,7 +53,7 @@ public class Task {
     public String toString() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
-        return String.format("| %-22s | %-55s | %-15s | %-10s | %-22s | %-22s |",
+        return String.format("| %-30s | %-55s | %-15s | %-10s | %-22s | %-22s |",
                 title,
                 description,
                 state.getStateName(),
