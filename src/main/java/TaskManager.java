@@ -1,7 +1,7 @@
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.InputMismatchException;
 import java.util.List;
@@ -267,12 +267,13 @@ public class TaskManager {
     public void sortTasks() {
 
         System.out.println("""
-
+                
                 Выберите сортировку:
                 1 по приоритету
                 2 по дате создания
                 3 по описанию
                 4 по ключевому слову
+                5 для сортировки по дедлайну
                 """);
 
         try {
@@ -289,8 +290,11 @@ public class TaskManager {
                     printAllTasks(sortByDescription(tasks));
                     break;
                 case 4:
-                        sortByFindKeyWords();
-                        break;
+                    printAllTasks(sortByPriority(sortByFindKeyWords()));
+                    break;
+                case 5:
+                    printAllTasks(sortByData());
+                    break;
                 default:
                     System.out.println("Нет такой сортировки");
             }
@@ -299,16 +303,45 @@ public class TaskManager {
             sc.nextLine();
         }
     }
-    public void sortByFindKeyWords() {
-        System.out.println("Введите ключевое слово то есть слово в описаний");
+
+    public List<Task> sortByFindKeyWords() {
+        System.out.println("Введите ключевое слово то есть слово в описаний или в заголовке задачи");
         String keyWord =  sc.nextLine().toLowerCase().trim();
 
         List<Task> tasksByKeyWord = tasks.stream()
-                .filter(task -> task.getDescription().toLowerCase().contains(keyWord))
+                .filter(task -> task.getDescription().toLowerCase().contains(keyWord) || task.getTitle().toLowerCase().contains(keyWord))
                 .collect(Collectors.toList());
-
-        printAllTasks(sortByDescription(tasksByKeyWord));
+        return tasksByKeyWord;
     }
+
+
+    public List<Task> sortByData() {
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        LocalDateTime deadlineTo = null;
+
+        while (true) {
+            System.out.print("Дедлайн ДО (dd.MM.yyyy, или Enter): ");
+            String deadlineStr = sc.nextLine().trim();
+
+            if (deadlineStr.isEmpty()) {
+                break;
+            }
+
+            try {
+                deadlineTo = LocalDate.parse(deadlineStr, fmt).atTime(23, 59, 59);
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("Неверный формат! Введите дату в формате dd.MM.yyyy (например: 25.01.2024)");
+            }
+        }
+
+        LocalDateTime finalDeadlineTo = deadlineTo;
+
+        return sortByDescription(this.tasks).stream()
+                .filter(task -> finalDeadlineTo == null || !task.getFinishDataTask().isAfter(finalDeadlineTo))
+                .collect(Collectors.toList());
+    }
+
 
     private List<Task> sortByPriority(List<Task> tasks) {
         return tasks.stream()
