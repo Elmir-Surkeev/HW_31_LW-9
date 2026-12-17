@@ -71,7 +71,8 @@ public class TaskManager {
                 .filter(task -> task.getTitle().equals(nameTask))
                 .findFirst()
                 .ifPresentOrElse(task -> {
-                    task.getStatus().toggle();
+                    // toggle() возвращает новое значение, его нужно записать в задачу
+                    task.setStatus(task.getStatus().toggle());
                     saveTasks();
                     System.out.println("Задача изменила статус " + task.getTitle());
                 }, () -> System.out.println("Задача не найдена"));
@@ -94,21 +95,14 @@ public class TaskManager {
         System.out.println(line);
 
         tasks.forEach(task -> {
-            if (task.getFinishDataTask().isBefore(LocalDateTime.now())
-                    && task.getMark() != Mark.DONE) {
-                System.out.println(task + "Задача просрочена");
-                if (task.getStatus() != Status.FINISH ){
-                    System.out.println(task+ "Задача просрочена" + "✅ Завершена");
-                }
-                if (task.getStatus() != Status.UNFINISHED ){
-                    System.out.println(task+ "Задача просрочена" + "Не завершена");
-                }
+            boolean finished = task.getStatus() == Status.FINISH || task.getMark() == Mark.DONE;
+            boolean overdue = !finished && task.getFinishDataTask().isBefore(LocalDateTime.now());
 
-            }
-            if (task.getStatus() != Status.FINISH ){
-                System.out.println(task + "✅ Завершена");
-            }
-            else {
+            if (finished) {
+                System.out.println(task + " ✅ Завершена");
+            } else if (overdue) {
+                System.out.println(task + " Просрочена");
+            } else {
                 System.out.println(task);
             }
         });
