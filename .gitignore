@@ -31,3 +31,6 @@ Thumbs.db
 hs_err_pid*
 replay_pid*
 gson-2.10.1.jar
+
+# Maven
+target/
